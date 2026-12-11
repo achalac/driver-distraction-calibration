@@ -30,15 +30,20 @@ All scripts read the data from `data/ALLDATAFINALPAS/` and write their results t
 | `calibration_analysis.py` | Produces the calibration tables, statistics and figures |
 | `find_missing_values.py` | Data check: missing or infinite values after preprocessing |
 | `check_hr_copy.py` | Data check: participant 13 heart-rate recording |
+| `calibration_experiment_extended.py` | Same protocol, also saves validation scores and trains every model on skin conductance and heart rate only (GSR + HR) |
+| `calibration_analysis_extended.py` | Reproduction check, adaptive calibration (validation-based stopping) and GSR + HR analysis |
 
 ```
 pip install -r requirements.txt
 cd calibration
 python calibration_experiment.py     # about 1 to 2 hours on a CPU, resumable
 python calibration_analysis.py
+
+python calibration_experiment_extended.py   # about 6 hours on a CPU, resumable
+python calibration_analysis_extended.py
 ```
 
-Results are saved to `calibration_results/`.
+Results are saved to `calibration_results/` (extended analyses in `calibration_results/analysis_extended/`).
 
 Participant 13: heart-rate recording ended before the end of both sessions, so both recordings are used up to the last heart-rate sample. This participant is excluded from the profile analyses only.
 
